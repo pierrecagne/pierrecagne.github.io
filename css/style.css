@@ -46,10 +46,12 @@ main { display: grid; justify-items: center; gap: 22px; text-align: center; }
 /* Each item sits at the centre of the ring and its link is pushed out to its angle, counted
    clockwise from the right: --start for the first link, then evenly spaced. When adding or
    removing a link, update --n (and --start, to keep the ring symmetric), and give the links
-   in the top half class="up" in the HTML, so that their label goes above. */
+   in the top half class="up" in the HTML, so that their label goes above. (Links only just
+   above the horizontal, like GitHub and Website at 10deg, keep theirs underneath: there is
+   more room there on small screens.) */
 .links {
-  --n: 8;                 /* number of links */
-  --start: 90deg;         /* the first link sits at the bottom */
+  --n: 9;                 /* number of links */
+  --start: 70deg;         /* the first two links sit either side of the bottom, ORCID at the top */
   list-style: none; margin: 0; padding: 0;
   position: absolute; inset: 0;   /* covers the ring, so 50% is its centre */
 }
@@ -125,4 +127,14 @@ h1 {
   .link svg { width: 21px; height: 21px; }
   .link .glyph { font-size: 13px; }
   .link .label { font-size: 9.5px; }
+}
+/* the narrowest phones: smaller discs and photo, so the ring can be wider and the two long
+   labels at the bottom (Photography, Instagram) stay apart */
+@media (max-width: 340px) {
+  .ring { --disc: 40px; --r: calc(var(--d) / 2 - 32px); }
+  .portrait { width: calc(var(--d) * .34); outline-offset: 5px; }
+  .link { gap: 6px; }
+  .link svg { width: 19px; height: 19px; }
+  .link .glyph { font-size: 12px; }
+  .link .label { font-size: 9px; letter-spacing: .04em; }
 }
